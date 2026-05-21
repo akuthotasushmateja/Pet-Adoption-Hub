@@ -1,0 +1,188 @@
+{% load tz %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seller Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f4f6f9;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .main-content {
+      margin-left: 240px;
+      padding: 30px;
+    }
+
+    .dashboard-card {
+      border: none;
+      border-radius: 16px;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .dashboard-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .dashboard-card h5 {
+      font-size: 15px;
+      color: #6c757d;
+    }
+
+    .dashboard-card .fs-4 {
+      font-weight: 600;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .table {
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .table th {
+      background-color: #e9ecef;
+      color: #495057;
+    }
+
+    .table-striped tbody tr:nth-of-type(odd) {
+      background-color: #f8f9fa;
+    }
+
+    .table-hover tbody tr:hover {
+      background-color: #e2e6ea;
+    }
+
+    .btn-sm {
+      font-size: 14px;
+      padding: 6px 12px;
+    }
+
+    .shadow-sm {
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+  </style>
+</head>
+<body>
+
+  {% include 'navbar/seller_sidebar.html' %}
+
+  <div class="main-content">
+    <div class="bg-primary text-white p-3 rounded mb-4 d-flex justify-content-between align-items-center shadow-sm">
+      <div class="fw-semibold fs-5">👋 Welcome, {{ request.user.email }}</div>
+    </div>
+
+    <div class="row g-4 mb-4">
+      <div class="col-md-3">
+        <div class="card text-center dashboard-card shadow-sm bg-light">
+          <div class="card-body">
+            <h5>Total Pets Listed</h5>
+            <p class="fs-4 text-success">{{ total_pets }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card text-center dashboard-card shadow-sm bg-light">
+          <div class="card-body">
+            <h5>Pending Requests</h5>
+            <p class="fs-4 text-warning">{{ pending_requests }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card text-center dashboard-card shadow-sm bg-light">
+          <div class="card-body">
+            <h5>Successful Adoptions</h5>
+            <p class="fs-4 text-primary">{{ successful_adoptions }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card text-center dashboard-card shadow-sm bg-light">
+          <div class="card-body">
+            <h5>Feedback</h5>
+            <p class="fs-4 text-info">{{ feedback }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title mb-3">📋 Pending Adoption Requests</h5>
+
+        {% if adopt_pet %}
+        <div class="table-responsive">
+          <table class="table table-hover table-striped align-middle">
+            <thead>
+              <tr>
+                <th>Pet Name</th>
+                <th>Adopter Email</th>
+                <th>Requested At</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for request in adopt_pet %}
+              <tr>
+                <td>{{ request.pet.name }}</td>
+                <td>{{ request.email }}</td>
+                <td>{{ request.requested_at|localtime }}</td>
+                <td>
+                  {% if request.status == "Pending" %}
+                    <span class="badge bg-warning text-dark">{{ request.status }}</span>
+                  {% elif request.status == "Approved" %}
+                    <span class="badge bg-success">{{ request.status }}</span>
+                  {% else %}
+                    <span class="badge bg-danger">{{ request.status }}</span>
+                  {% endif %}
+                </td>
+                <td>
+                  {% if request.status == "Pending" %}
+                  <div class="d-flex gap-2">
+                    <form method="post" action="{% url 'handle_adoption_action' request.id %}">
+                      {% csrf_token %}
+                      <button type="submit" name="action" value="approve" class="btn btn-success btn-sm">Approve</button>
+                    </form>
+                    <form method="post" action="{% url 'handle_adoption_action' request.id %}">
+                      {% csrf_token %}
+                      <button type="submit" name="action" value="reject" class="btn btn-danger btn-sm">Reject</button>
+                    </form>
+                  </div>
+                  {% else %}
+                  <span class="text-muted">No actions</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p class="text-muted">No adoption requests yet...</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const links = document.querySelectorAll(".sidebar a");
+      links.forEach((link) => {
+        if (link.href === window.location.href) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

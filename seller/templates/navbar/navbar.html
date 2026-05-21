@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            position: fixed;
+            background-color: #222;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-right: 20px;
+        }
+
+        .search-bar form {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .search-bar input,
+        .search-bar select {
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            font-size: 15px;
+        }
+
+        .search-bar input[type="text"],
+        .search-bar input[type="number"] {
+            width: 140px;
+        }
+
+        .search-bar input[name="q"] {
+            width: 200px;
+        }
+
+        .search-bar button {
+            padding: 10px 20px;
+            background-color: #00b894;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .search-bar button:hover {
+            background-color: #019875;
+        }
+
+        .icon-link {
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 6px 10px;
+            transition: 0.2s;
+        }
+
+        .icon-link:hover {
+            color: #ffcc00;
+        }
+
+        .logout-btn {
+            background-color: red;
+            padding: 6px 12px;
+            border-radius: 6px;
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background-color: darkred;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="header-left">
+        <a href="{% url 'home' %}" class="brand">PetAdoptionHub</a>
+    </div>
+
+    {% if not request.session.seller_id %}
+    <div class="header-center">
+        <div class="search-bar">
+            <form method="GET" action="{% url 'search_results' %}">
+                <input type="text" name="q" placeholder="Search pets..." value="{{ query }}">
+                <select name="pet_type">
+                    <option value="">All Types</option>
+                    <option value="Dog" {% if pet_type == "Dog" %}selected{% endif %}>Dog</option>
+                    <option value="Cat" {% if pet_type == "Cat" %}selected{% endif %}>Cat</option>
+                </select>
+                <input type="text" name="breed" placeholder="Breed" value="{{ breed }}">
+                <select name="gender">
+                    <option value="">Any Gender</option>
+                    <option value="Male" {% if gender == "Male" %}selected{% endif %}>Male</option>
+                    <option value="Female" {% if gender == "Female" %}selected{% endif %}>Female</option>
+                </select>
+                <button type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="header-right">
+        {% if user.is_authenticated %}
+            <a href="{% url 'home' %}" class="icon-link">Home</a>
+            <a href="{% url 'dogs' %}" class="icon-link">Dog</a>
+            <a href="{% url 'cats' %}" class="icon-link">Cats</a>
+            <a href="{% url 'view_userwishlist' %}" class="icon-link">Wishlist</a>
+            <a href="{% url 'view_usercart' %}" class="icon-link">Cart</a>
+            <a href="{% url 'my_adoptions' %}" class="icon-link">
+                MyAdopts
+                {% if unread_count > 0 %}
+                    <span style="color: red;">({{ unread_count }})</span>
+                {% endif %}
+            </a>
+            <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+        {% else %}
+            <a href="{% url 'home' %}" class="icon-link">Home</a>
+            <a href="{% url 'login' %}" class="icon-link">Login</a>
+            <a href="{% url 'signup' %}" class="icon-link">Signup</a>
+        {% endif %}
+    </div>
+</header>
+</body>
+</html>

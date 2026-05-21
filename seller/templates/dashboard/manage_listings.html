@@ -1,0 +1,129 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Listings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .add-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+            vertical-align: middle;
+        }
+        th {
+            background: #007bff;
+            color: white;
+            font-size: 16px;
+        }
+        td {
+            font-size: 14px;
+            background: #fff;
+        }
+        img {
+            width: 120px;
+            height: auto;
+            object-fit: 150px;
+            border-radius: 5px;
+            object-fit: contain;
+        }
+        .btn-container {
+            display: flex;
+            flex-direction: column;  
+            gap: 5px;
+            align-items: center;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        .edit-btn, .delete-btn {
+            padding: 5px 10px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .edit-btn { background: #28a745; color: white; }
+        .delete-btn { background: #dc3545; color: white; }
+    </style>
+</head>
+<body>
+    <div style="display: flex; min-height: 80vh;">
+        <div style="flex: 0 0 200px;">
+            {% include 'navbar/seller_sidebar.html' %}
+        </div>
+    <div class="container">
+        <h2>Manage Your Pet Listings</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Breed</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pet in seller_pets %}
+                <tr>
+                    <td>
+                       <img src="{{ pet.image.url }}" width="100" height="100" alt="Pet Image">
+                    </td>
+                    <td>{{ pet.name }}</td>
+                    <td>{{ pet.category }}</td>
+                    <td>{{ pet.breed }}</td>
+                    <td>₹{{ pet.price|default:"-" }}</td>
+                    <td>
+                        <a href="{% url 'edit_pet' pet.id %}" class="edit-btn">Edit</a>
+                        <a href="{% url 'delete_pet' pet.id %}" class="delete-btn">Delete</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6">No pets listed yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

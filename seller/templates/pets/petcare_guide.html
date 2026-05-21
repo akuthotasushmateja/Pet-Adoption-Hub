@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pet Care Guide</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f9fc;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #007BFF;
+        }
+        h2 {
+            margin-top: 30px;
+            color: #333;
+        }
+        p {
+            line-height: 1.8;
+            color: #555;
+        }
+        ul {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+        a.back {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            color: #007BFF;
+            text-decoration: none;
+        }
+        a.back:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    {% include 'navbar/navbar.html' %}
+    <div class="container">
+        <h1>Pet Care Guide 🐶🐱</h1>
+        <p>Welcome! If you're new to pet parenting, don’t worry — here are some simple and essential tips to help you get started.</p>
+
+        <h2>🏡 Preparing Your Home</h2>
+        <ul>
+            <li>Make sure your home is pet-safe and remove any harmful items.</li>
+            <li>Create a cozy space for your pet with food, water, and a bed.</li>
+        </ul>
+
+        <h2>🍽️ Feeding Tips</h2>
+        <ul>
+            <li>Always feed age-appropriate and species-specific food.</li>
+            <li>Maintain a feeding schedule and provide clean water at all times.</li>
+        </ul>
+
+        <h2>🧼 Hygiene & Grooming</h2>
+        <ul>
+            <li>Regularly clean their bedding and bowls.</li>
+            <li>Brush your pet’s fur and trim nails if needed.</li>
+        </ul>
+
+        <h2>🏃 Exercise & Play</h2>
+        <ul>
+            <li>Give them daily walks or playtime to keep them active and happy.</li>
+            <li>Use toys to keep them mentally stimulated.</li>
+        </ul>
+
+        <h2>🩺 Health Checkups</h2>
+        <ul>
+            <li>Visit a vet for regular checkups and vaccinations.</li>
+            <li>Watch for changes in behavior, appetite, or energy.</li>
+        </ul>
+
+        <h2>💖 Emotional Bonding</h2>
+        <ul>
+            <li>Spend quality time with your pet and show love and affection.</li>
+            <li>Train with patience, using positive reinforcement.</li>
+        </ul>
+
+        <a class="back" href="{% url 'adopt_pet' pet.id %}">Back to Adopt</a>
+    </div>
+</body>
+</html>

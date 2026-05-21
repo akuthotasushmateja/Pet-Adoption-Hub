@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Seller Profile</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f2f5;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .profile-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 550px;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease-in-out;
+    }
+
+    .profile-card:hover {
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
+    }
+
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 30px;
+      font-size: 26px;
+      font-weight: 600;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      transition: border-color 0.3s;
+    }
+
+    input:focus {
+      border-color: #007bff;
+      outline: none;
+      box-shadow: 0 0 6px rgba(0, 123, 255, 0.2);
+    }
+
+    .disabled-input {
+      background: #e9ecef;
+      color: #6c757d;
+      cursor: not-allowed;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #28a745;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+{% include 'navbar/seller_sidebar.html' %}
+  <div class="profile-card">
+    <h2>Seller Profile</h2>
+    <form method="POST" action="{% url 'update_seller_profile' %}">
+      {% csrf_token %}
+      
+      <label>Email</label>
+      <input type="email" value="{{ request.user.email }}" disabled class="disabled-input">
+
+      <label>Seller ID</label>
+      <input type="text" value="{{ request.user.seller_id }}" disabled class="disabled-input">
+
+      <label>Name</label>
+      <input type="text" name="name" value="{{ request.user.name }}" required>
+
+      <label>Phone</label>
+      <input type="text" name="phone" value="{{ request.user.phone }}" required>
+
+      <button type="submit">Update Profile</button>
+
+      {% if messages %}
+        {% for message in messages %}
+          <p class="message">{{ message }}</p>
+        {% endfor %}
+      {% endif %}
+    </form>
+  </div>
+
+</body>
+</html>

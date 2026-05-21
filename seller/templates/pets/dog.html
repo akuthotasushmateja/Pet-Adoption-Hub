@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dogs for Adoption</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    body {
+      margin-top: 100px;
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fa;
+    }
+
+    h2 {
+      text-align: center;
+      padding: 20px 0;
+      color: #333;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .pet-card {
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      position: relative;
+      width: 270px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+
+    .pet-card:hover {
+      transform: scale(1.02);
+    }
+
+    .pet-card img {
+      width: 100%;
+      object-fit: cover;
+      aspect-ratio: 4 / 3;
+    }
+
+    .wishlist-icon {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 24px;
+      color: #ccc;
+      z-index: 1;
+    }
+
+    .wishlist-icon.active i {
+      color: red;
+    }
+
+    .pet-card h3 {
+        margin: 10px 10px 5px 10px;
+    }
+    .pet-card p {
+      margin: 5px 10px;
+    }
+
+    .description-preview {
+      color: black;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      padding: 10px;
+      margin-top: auto;
+    }
+
+    .cart-btn,
+    .adopt-btn {
+      flex: 1;
+      padding: 10px;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      color: white;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .cart-btn {
+      background: #007bff;
+    }
+
+    .cart-btn:hover {
+      background: #0056b3;
+    }
+
+    .adopt-btn {
+      background: #28a745;
+    }
+
+    .adopt-btn:hover {
+      background: #1e7e34;
+    }
+
+    .toggle-description,
+    .collapse-description {
+      color: blue;
+      cursor: pointer;
+    }
+
+    .collapse-description {
+      color: red;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .pet-card {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  {% include 'navbar/navbar.html' %}
+
+  <h2>Dogs Available for Adoption</h2>
+
+  <div class="container">
+    {% for pet in pets %}
+    <div class="pet-card">
+      <img src="{{ pet.image.url }}" alt="Dog Image" />
+      <a href="#" class="wishlist-icon {% if pet.id in user_wishlist_pets %}active{% endif %}" data-pet-id="{{ pet.id }}">
+        <i class="fa-heart {% if pet.id in user_wishlist_pets %}fas{% else %}far{% endif %}"></i>
+      </a>
+
+      <h3>{{ pet.name }}</h3>
+      <p>Breed: {{ pet.breed }}</p>
+      <p>Price: ₹{{ pet.price }}</p>
+
+      <p class="description-preview">
+        {{ pet.description|truncatechars:40 }}
+        {% if pet.description|length > 40 %}
+        <span class="toggle-description" data-description="{{ pet.description|escape }}">Read more</span>
+        {% endif %}
+      </p>
+
+      <div class="btn-group">
+        <a href="{% url 'add_to_usercart' pet.id %}" class="cart-btn" data-pet-id="{{ pet.id }}">🛒 Cart</a>
+        <a href="{% url 'adopt_pet' pet.id %}" class="adopt-btn">AdoptNow</a>
+      </div>
+    </div>
+    {% empty %}
+    <p>No dogs available right now.</p>
+    {% endfor %}
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // Wishlist Toggle
+      document.querySelectorAll('.wishlist-icon').forEach(button => {
+        button.addEventListener('click', function (e) {
+          e.preventDefault();
+          const petId = this.getAttribute('data-pet-id');
+          const icon = this.querySelector('i');
+
+          fetch(`/seller/userwishlist/toggle/${petId}/`)
+            .then(response => response.json())
+            .then(data => {
+              if (data.status === 'added') {
+                this.classList.add('active');
+                icon.classList.remove('far');
+                icon.classList.add('fas');
+              } else if (data.status === 'removed') {
+                this.classList.remove('active');
+                icon.classList.remove('fas');
+                icon.classList.add('far');
+              }
+            })
+            .catch(() => alert("Something went wrong."));
+        });
+      });
+
+      // Cart Button
+      document.querySelectorAll('.cart-btn').forEach(button => {
+        button.addEventListener('click', function (e) {
+          e.preventDefault();
+          const petId = this.getAttribute('data-pet-id');
+
+          fetch(`/seller/usercart/add/${petId}/`)
+            .then(response => response.json())
+            .then(data => {
+              alert(data.message);
+              this.innerHTML = "Added to cart ✅";
+              this.style.backgroundColor = "#c2185b";
+            })
+            .catch(() => alert("Something went wrong."));
+        });
+      });
+
+      // Description Toggle
+      document.querySelectorAll('.toggle-description').forEach(elem => {
+        elem.addEventListener("click", function () {
+          const fullText = this.getAttribute("data-description");
+          const parent = this.parentElement;
+          parent.innerHTML = `
+            <p>${fullText} <span class="collapse-description">Show less</span></p>
+          `;
+          parent.querySelector('.collapse-description').addEventListener("click", () => {
+            parent.innerHTML = `
+              ${fullText.slice(0, 40)}...
+              <span class="toggle-description" data-description="${fullText}">Read more</span>
+            `;
+            document.querySelectorAll('.toggle-description').forEach(elem => {
+              elem.addEventListener("click", function () {
+                const fullText = this.getAttribute("data-description");
+                const parent = this.parentElement;
+                parent.innerHTML = `<p>${fullText} <span class="collapse-description">Show less</span></p>`;
+              });
+            });
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

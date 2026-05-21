@@ -1,0 +1,204 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Adopt {{ pet.name }}</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f9fc;
+            margin: 0;
+            padding: 0;
+        }
+        .form-container {
+            max-width: 500px;
+            margin: 50px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333333;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #444;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .checkbox-container {
+            margin-top: 15px;
+        }
+        .checkbox-container label {
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+        }
+        .checkbox-container input {
+            margin-right: 8px;
+        }
+        .checkbox-container input[type="checkbox"]:checked {
+            accent-color: green;
+        }
+        .submit-btn {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .submit-btn:hover {
+            background-color: #0056b3;
+        }
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .back-link a {
+            color: #007BFF;
+            text-decoration: none;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+        .messages {
+            margin-bottom: 15px;
+        }
+        .messages p {
+            font-weight: 500;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .messages .error {
+            color: #a94442;
+            background-color: #f2dede;
+            border: 1px solid #ebccd1;
+        }
+        .messages .success {
+            color: #3c763d;
+            background-color: #dff0d8;
+            border: 1px solid #d6e9c6;
+        }
+    </style>
+</head>
+<body>
+    {% include 'navbar/navbar.html' %}
+    {% if messages %}
+                <ul>
+                    {% for message in messages %}
+                        <li style="color: red;">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+    {% endif %}
+
+    <div class="form-container">
+        <h2>Adopt {{ pet.name }}</h2>
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <p class="{{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="name">Name </label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number </label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+
+            <div class="form-group">
+                <label for="age">Your Age </label>
+                <input type="number" id="age" name="age" required>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Address </label>
+                <textarea id="address" name="address" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="experience">Previous Experience with Pets</label>
+                <select id="experience" name="experience" required>
+                    <option value="">-- Select --</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+            <div id="pet-care-tip" style="display: none; color: #007BFF; font-size: 14px; margin-top: 5px;">
+                No worries! You can check our <a href="{% url 'petcare_guide' pet.id %}" style="color: green; font-weight: bold;">Pet Care Guide</a> to learn how to care for your new pet 🐾
+            </div>
+            <div class="form-group">
+                <label for="reason">Why do you want to adopt this pet? *</label>
+                <textarea id="reason" name="reason" required></textarea>
+            </div>
+
+            <div class="checkbox-container">
+                <label>
+                    <input type="checkbox" name="agreement" required>
+                    I agree to take proper care of this pet and will not resell or harm it.
+                </label>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Adoption Request</button>
+        </form>
+
+        <div class="back-link">
+            <a href="{% url 'home' %}">Back to Home</a>
+        </div>
+    </div>
+    <script>
+        const experienceField = document.getElementById('experience');
+        const tip = document.getElementById('pet-care-tip');
+    
+        experienceField.addEventListener('input', function () {
+            const value = experienceField.value.toLowerCase();
+            if (value.includes("no") || value.includes("none") || value.trim() === "") {
+                tip.style.display = "block";
+            } else {
+                tip.style.display = "none";
+            }
+        });
+    </script>   
+</body>
+</html>

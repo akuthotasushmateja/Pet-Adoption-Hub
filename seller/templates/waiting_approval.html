@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Waiting for Approval</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            text-align: center;
+            padding-top: 100px;
+        }
+        .box {
+            background: white;
+            display: inline-block;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        .refresh-btn {
+            background: #007bff;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        .refresh-btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>🕒 Your account is under review</h2>
+        <p>Thank you for signing up as a seller. Your account is being verified by the admin.</p>
+        <p><strong>Email:</strong> {{ email }}</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button class="refresh-btn">🔁 Refresh Status</button>
+        </form>
+    </div>
+</body>
+</html>

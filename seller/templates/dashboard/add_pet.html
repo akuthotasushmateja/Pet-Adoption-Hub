@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add New Pet</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f4f4f9;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+      font-size: 26px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+      width: 100%;
+      padding: 10px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="file"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    textarea {
+      height: 100px;
+      resize: none;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 6px rgba(0, 123, 255, 0.4);
+      outline: none;
+    }
+
+    .form-check {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .form-check input {
+      margin-right: 10px;
+      transform: scale(1.2);
+    }
+
+    .confirm-terms {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .confirm-terms input {
+      margin-right: 8px;
+      transform: scale(1.2);
+    }
+
+    .btn {
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .btn-primary {
+      background-color: #007bff;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #0056b3;
+    }
+
+    .btn-secondary {
+      background-color: #6c757d;
+      color: white;
+      text-decoration: none;
+      text-align: center;
+      display: block;
+    }
+
+    .btn-secondary:hover {
+      background-color: #5a6268;
+    }
+
+    .alert {
+      padding: 10px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    .alert-success {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .alert-error {
+      background-color: #dc3545;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  {% include 'navbar/seller_sidebar.html' %}
+  <div class="container">
+    <h2>Add New Pet</h2>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label class="form-label">Pet Name</label>
+        {{ form.name }}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Breed</label>
+        {{ form.breed }}
+      </div>
+      <div class="form-group">
+        <label class="form-label">Pet Gender</label>
+        <select name="gender" required>
+          <option value="">Select</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select>
+      </div>
+      <div class="form-row" style="display: flex; gap: 20px;">
+        <div class="form-group">
+          <label for="age">Age</label>
+          <input type="number" name="age" id="age" class="form-control" placeholder="Enter pet age" required>
+        </div>
+
+        <div class="form-group" style="flex: 1;">
+          <label class="form-label">Life Stage</label>
+          <select name="life_stage" class="form-select" required>
+            <option value="">Select Life Stage</option>
+            <option value="Puppy/Kitten">Puppy / Kitten (0-12 months)</option>
+            <option value="Young">Young (1-3 years)</option>
+            <option value="Adult">Adult (3-7 years)</option>
+            <option value="Senior">Senior (7+ years)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Weight (in kg)</label>
+        <input type="number" name="weight" step="0.01" placeholder="e.g. 4.5" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        {{ form.category }}
+      </div>
+      <div class="form-group">
+        <label class="form-label">Price</label>
+        <input type="number" name="price" id="price_field" placeholder="Enter Price ₹" step="0.01">
+
+      </div>
+      <div class="form-check">
+        <input type="checkbox" id="is_free" name="is_free">
+        <label for="is_free">Offer for Free Adoption</label>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        {{ form.description }}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Upload Image</label>
+        {{ form.image }}
+      </div>
+
+      <div class="form-check">
+        {{ form.is_available }}
+        <label>Available for Adoption</label>
+      </div>
+
+      <div class="confirm-terms">
+        <input type="checkbox" name="confirm_terms" required>
+        <label>I confirm this pet is healthy and I am legally allowed to give it for adoption.</label>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Add Pet</button>
+      <a href="{% url 'manage_listings' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</body>
+<script>
+  const isFreeCheckbox = document.getElementById("is_free");
+  const priceField = document.getElementById("price_field");
+
+  isFreeCheckbox.addEventListener("change", function () {
+    if (this.checked) {
+      priceField.disabled = true;
+      priceField.value = "";
+    } else {
+      priceField.disabled = false;
+    }
+  });
+</script>
+</html>

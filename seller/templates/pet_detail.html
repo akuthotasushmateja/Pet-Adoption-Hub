@@ -1,0 +1,13 @@
+<h2>{{ pet.name }}</h2>
+<img src="{{ pet.image.url }}" width="300px">
+<p>Category: {{ pet.category }}</p>
+<p>Breed: {{ pet.breed }}</p>
+<p>Age: {{ pet.age }} years</p>
+<p>Description: {{ pet.description }}</p>
+<p>Price: ₹{{ pet.price }}</p>
+
+{% if pet.is_available %}
+    <a href="{% url 'adopt_pet' pet.id %}" class="btn">Adopt Now</a>
+{% else %}
+    <p class="sold-out">This pet is no longer available.</p>
+{% endif %}

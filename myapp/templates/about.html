@@ -1,0 +1,198 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Us - Pet Adoption Hub</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .navbar {
+      background-color: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .navbar-brand {
+      font-weight: bold;
+      color: #007bff !important;
+    }
+
+    .nav-link {
+      color: #333 !important;
+      font-weight: 500;
+      margin-right: 15px;
+    }
+
+    .nav-link:hover {
+      color: #007bff !important;
+    }
+
+    .hero-section {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('{% static "images/puppy.jpg" %}') center center/cover no-repeat;
+      color: white;
+      padding: 100px 20px;
+      text-align: center;
+      margin-top: 56px;
+    }
+
+    .hero-section h1 {
+      font-size: 3rem;
+      font-weight: bold;
+    }
+
+    .hero-section p {
+      font-size: 1.25rem;
+      max-width: 800px;
+      margin: 20px auto;
+    }
+
+    .section {
+      padding: 80px 20px;
+    }
+
+    .section h2 {
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+
+    .section p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .cta-btn {
+      padding: 12px 25px;
+      font-size: 18px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      transition: 0.3s ease-in-out;
+    }
+
+    .cta-btn:hover {
+      background-color: #0056b3;
+    }
+
+    .fade-in {
+      animation: fadeIn 1.2s ease-in-out both;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🔹 NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="{% url 'home' %}">Pet Adoption Hub</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'home' %}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="{% url 'about' %}">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Adopt</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'terms_and_policies' %}">Policy</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'login' %}">Login</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 🔹 HERO SECTION -->
+  <section class="hero-section">
+    <div class="container fade-in">
+      <h1>About Pet Adoption Hub</h1>
+      <p>Your trusted platform to connect with adorable pets and give them the loving homes they deserve.</p>
+      <a href="{% url 'home' %}" class="btn cta-btn mt-3">Start Exploring</a>
+    </div>
+  </section>
+
+  <!-- 🔹 WHO WE ARE SECTION -->
+  <section class="section bg-white">
+    <div class="container fade-in">
+      <div class="row align-items-center">
+        <div class="col-md-6 mb-4 mb-md-0">
+          <img src="{% static 'images/happy-pet-owner.jpg' %}" class="img-fluid rounded shadow" alt="Happy Pet Owner" />
+        </div>
+        <div class="col-md-6">
+          <h2>Who We Are</h2>
+          <p>
+            Pet Adoption Hub is a mission-driven platform that helps connect rescue pets with responsible and loving families.
+            We partner with shelters, individual sellers, and NGOs to ensure safe and verified pet adoption and sales.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 WHY CHOOSE US SECTION -->
+  <section class="section bg-light">
+    <div class="container fade-in">
+      <div class="row align-items-center flex-md-row-reverse">
+        <div class="col-md-6 mb-4 mb-md-0">
+          <img src="{% static 'images/cat-dog-together.jpg' %}" class="img-fluid rounded shadow" alt="Why Choose Us" />
+        </div>
+        <div class="col-md-6">
+            <h2>Why Choose Us?</h2>
+            <p>
+              🐶 <strong>Verified Sellers & Animal Welfare Partners:</strong> We work only with trusted individuals, NGOs, and shelters. <br />
+              🔒 <strong>Safe, Transparent Process:</strong> Every adoption or purchase is secure, ethical, and tracked. <br />
+              📱 <strong>User-Friendly Experience:</strong> Search, filter, wishlist, and connect — all from one intuitive dashboard. <br />
+              ❤️ <strong>Community First:</strong> Join a network of adopters and sellers who care about pet well-being. <br />
+              🚚 <strong>Nationwide Reach:</strong> We connect cities, villages, and communities across India.
+            </p>
+            <section class="section bg-white">
+                <div class="container fade-in">
+                  <div class="row">
+                    <div class="col-md-12 text-center">
+                      <h2>Our Mission</h2>
+                      <p>
+                        Our mission is simple: <strong>Every pet deserves a home</strong>. We aim to reduce pet abandonment, support ethical breeding,
+                        and provide verified adoption options. By combining technology and empathy, we’re reshaping the way India adopts.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <h2>Be a Part of the Change</h2>
+              <p>
+                Whether you're looking to adopt, list your pet, or support our mission, Pet Adoption Hub is your trusted companion.
+                Create an account today and take your first step toward responsible pet parenting.
+              </p>
+              <a href="{% url 'login' %}" class="btn cta-btn mt-3">Join Now</a>
+              
+              
+          <a href="{% url 'home' %}" class="btn cta-btn mt-3">Find Your Pet Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

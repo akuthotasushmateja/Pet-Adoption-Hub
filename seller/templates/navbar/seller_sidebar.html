@@ -1,0 +1,70 @@
+<style>
+    .sidebar {
+      width: 240px;
+      height: 100vh;
+      background-color: #ffffff;
+      border-right: 1px solid #ddd;
+      padding: 30px 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      overflow-y: auto;
+    }
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 30px;
+      font-weight: bold;
+      color: #333;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 10px;
+    }
+  
+    .sidebar a {
+      display: block;
+      padding: 10px 15px;
+      margin-bottom: 8px;
+      color: #333;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: all 0.2s ease-in-out;
+      font-size: 16px;
+    }
+  
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: #f0f0f0;
+      color: #4CAF50;
+      border-left: 4px solid #4CAF50;
+    }
+  
+    .sidebar .logout {
+      color: #e74c3c;
+    }
+  
+    .sidebar .logout:hover {
+      background-color: #ffe5e5;
+      border-left: 4px solid #e74c3c;
+    }
+  
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 200px;
+      }
+      .main-content {
+        margin-left: 200px;
+      }
+    }
+  </style>
+  
+  <!-- Seller Sidebar -->
+  <div class="sidebar">
+    <h2>Seller Panel</h2>
+    <a href="{% url 'seller_dashboard' %}" class="{% if request.resolver_match.url_name == 'seller_dashboard' %}active{% endif %}">Dashboard</a>
+    <a href="{% url 'add_pet' %}" class="{% if request.resolver_match.url_name == 'add_pet' %}active{% endif %}">Add Pet</a>
+    <a href="{% url 'manage_listings' %}" class="{% if request.resolver_match.url_name == 'manage_listings' %}active{% endif %}">Manage Listings</a>
+    <a href="{% url 'adoption_requestpage' %}" class="nav-link">Adoption Requests</a>
+    <a href="{% url 'seller_profile' %}" class="{% if request.resolver_match.url_name == 'seller_profile' %}active{% endif %}">Profile</a>
+    <a href="{% url 'seller_logout' %}" class="logout">Logout</a>
+  </div>
+  
